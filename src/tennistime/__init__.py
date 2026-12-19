@@ -93,7 +93,19 @@ def _build_table(rows, birth_date):
 
 
 def fetch_career(player_name):
-    """Get a player's career matches with ages and age difference."""
+    """Get a player's career matches from Tennis Abstract.
+
+    Parameters
+    ----------
+    player_name : str
+        For example "serena williams" or "SerenaWilliams".
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per match, with the player's age, the opponent's age,
+        the age difference and the result ("W" or "L").
+    """
     slug = _make_slug(player_name)
     player_text = _download(URL + slug + ".js", player_name)
     _check_career_file(player_text, player_name)
@@ -104,21 +116,59 @@ def fetch_career(player_name):
     return data
 
 
+def _style_axes(ax, name, ages):
+    """Gridlines, ages along the top and y labels like the NYT chart."""
+    first_age = int(ages.min()) - int(ages.min()) % 2
+    ax.set_xticks(range(first_age, int(ages.max()) + 2, 2))
+    labels = ["\u221220", "\u221210", "Same age", "+10", "+20 years"]
+    ax.set_yticks([-20, -10, 0, 10, 20], labels)
+    ax.xaxis.tick_top()
+    ax.xaxis.set_label_position("top")
+    ax.set_xlabel(f"{name}'s age", loc="left", color="#555555")
+    ax.grid(color="#e5e5e5")
+    ax.axhline(0, color="#888888", linewidth=1)
+    ax.tick_params(length=0, colors="#555555")
+    for side in ["top", "right", "bottom", "left"]:
+        ax.spines[side].set_visible(False)
+
+
+def _label_sides(ax):
+    """Write 'Older than opponent' and 'Younger than opponent' beside the y-axis."""
+    ax.text(-0.075, 0.82, "Older than\nopponent", transform=ax.transAxes,
+            ha="right", va="center", color="#555555")
+    ax.text(-0.075, 0.12, "Younger than\nopponent", transform=ax.transAxes,
+            ha="right", va="center", color="#555555")
+
+
 def plot_age_gap(player_data):
-    """Scatterplot of player's age vs. age difference, colored by win/loss."""
+    """Make an NYT-style graph of a player's matches.
+
+    Parameters
+    ----------
+    player_data : pandas.DataFrame
+        The data frame from fetch_career.
+
+    Returns
+    -------
+    matplotlib.figure.Figure
+        Player's age vs. age difference, blue for wins, purple for losses.
+    """
+    name = player_data["player"][0]
+    ages = player_data["player_age"]
     wins = player_data[player_data["result"] == "W"]
     losses = player_data[player_data["result"] == "L"]
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = plt.subplots(figsize=(10, 6.5))
+    ax.set_axisbelow(True)
     ax.scatter(wins["player_age"], wins["age_difference"],
-               s=14, color="#3a9fd6", label="Won")
+               s=24, color="#4FB6E3", alpha=0.85, linewidths=0, label="Match won")
     ax.scatter(losses["player_age"], losses["age_difference"],
-               s=14, color="#7b2d8e", label="Lost")
-    ax.axhline(0, color="gray")
-    ax.set_xlabel("Player's age")
-    ax.set_ylabel("Age difference (player - opponent)")
-    ax.legend()
-    name = player_data["player"][0]
-    youngest = int(player_data["player_age"].min())
-    oldest = int(player_data["player_age"].max())
-    ax.set_title(f"{name}'s Professional Matches, Age {youngest} to {oldest}")
+               s=24, color="#7B2D8E", alpha=0.85, linewidths=0, label="Match lost")
+    _style_axes(ax, name.split()[-1], ages)
+    _label_sides(ax)
+    title = f"{name}'s Professional Matches, Age {int(ages.min())} to {int(ages.max())}"
+    ax.set_title(title, fontsize=15, fontweight="bold", pad=62)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.09), ncol=2,
+              frameon=False, handletextpad=0.1, fontsize=12, markerscale=1.6)
+    fig.text(0.5, 0.02, "Source: Tennis Abstract", ha="center", color="#888888")
+    fig.subplots_adjust(left=0.16, right=0.97, top=0.78, bottom=0.08)
     return fig
