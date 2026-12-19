@@ -37,3 +37,19 @@ Answer: A style warning, not an error. Imports go standard library first, a blan
 --Claude Opus 5.5--
 Prompt: Write tests for _parse_js_array.
 Answer: Guided a pytest test per mockup: female 3 matches × 27 values, male 3 × 47 (checked by running json.loads). Fixed pasting errors (duplicate "var morematchmx =", extra "]", missing quotes, the "#" line, a row count not matching the entries). pytest is a terminal command. Both tests pass; the anyio warning isn't from this code.
+
+--Claude Opus 5.5--
+Prompt: Check the full Serena and Nadal files.
+Answer: Both parse (1,038 and 1,096 matches). Female rows have 37/38/54 values, male 47, so columns are picked by position (0 date, 4 result, 11 opponent, 16 opponent age or DOB). The player's own birth date is not in the career file.
+
+--Claude Opus 5.5--
+Prompt: Where is the player's birth date?
+Answer: Found with Safari Web Inspector: jsmatches/PlayerName.js has "var dob=..." (spacing varies), so the regex allows optional spaces. Position 16 can be an age or a DOB even within one file, so each value is checked (8 digits = DOB). Matches come from the career file only.
+
+--Claude Opus 5.5--
+Prompt: Write the functions.
+Answer: Public: fetch_career(player_name), plot_age_gap(player_data). Private: _make_slug, _fetch_text (404 -> clear error), _find_birth_date, _opponent_age, _check_career_file (careerjs = 0), _build_table. Checked on the uploaded files; Serena's ages 14.1-40.9 match the NYT chart.
+
+--Claude Opus 5.5--
+Prompt: Tests, intro level.
+Answer: 8 pytest tests on the HW mockups, no internet: parsing, name rule, DOB formats, ages, no-career error, plot. All pass.

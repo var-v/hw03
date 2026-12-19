@@ -10,5 +10,4 @@ dependencies:
   - pip:
       - -e .
   - pytest
-  - seaborn
   - matplotlib
