@@ -17,3 +17,7 @@ Answer: pyproject.toml describes the package for pip (anyone installing it); env
 --Claude Opus 5.5--
 Prompt: Help with pyproject.toml, without writing it for me.
 Answer: Gave the order of steps (folders, pyproject.toml, environment.yml, update the environment, test the import, commit) and a pyproject.toml skeleton with blanks and a guiding question for each. Explained the [build-system] lines (setuptools ≥ 61 builds the package and reads settings from pyproject.toml).
+
+--Claude Opus 5.5--
+Prompt: Explain the last two sections of pyproject.toml.
+Answer: [tool.setuptools.packages.find] where = tells setuptools which folder to search for packages (folders with __init__.py), here the outer folder of the src layout. [tool.setuptools.package-data] adds non-.py files to the installed package: the package name on the left, a path pattern with * on the right, so the JS data files ship with the install. The analyst fills in both blanks from the folder structure.
