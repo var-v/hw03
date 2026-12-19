@@ -29,3 +29,7 @@ Answer: Guided one blank at a time: start = text.index("["), end = text.rindex("
 --Claude Opus 5.5--
 Prompt: Does everything go in __init__.py? How to import?
 Answer: For a small package, yes. If the code is split into files, __init__.py imports the public functions (from .clean import ...) so that tennistime.function works.
+
+--Claude Opus 5.5--
+Prompt: Ruff warning I001, "Import block is un-sorted".
+Answer: A style warning, not an error. Imports go standard library first, a blank line, then third-party, alphabetical within each group. Fix: Cmd+. → Organize imports, or Cmd+Shift+P → organize imports.
