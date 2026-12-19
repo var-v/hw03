@@ -101,3 +101,7 @@ Answer: Added "Project structure" (between Data and Sources): a tree of the repo
 --Claude Opus 5.5--
 Prompt: Add a license.
 Answer: Plain MIT LICENSE for the code. A README section notes that Tennis Abstract data and the NYT graph aren't covered.
+
+--Claude Opus 5.5--
+Prompt: Push rejected: the remote has work I don't have.
+Answer: A README edit made on GitHub. Options: git pull --no-rebase --no-edit to merge (resolve any conflict markers), or, to keep the local version, commit and run git push --force, which removes the GitHub-side edit.
