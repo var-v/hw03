@@ -4,7 +4,7 @@ channels:
   - nodefaults
 dependencies:
   - python=3.10
-  - jupyterlab
+  - jupyter
   - make
   - pandoc
   - r-tidyverse
@@ -18,6 +18,10 @@ dependencies:
   - r-knitr
   - r-irkernel
   - pandas
+  - pip
+  - pip:
+      - -e .
+  - pytest
   - seaborn
   - matplotlib
   - openpyxl

@@ -9,3 +9,11 @@ Answer: The ~/.zshrc line that activates proj_03-environment can be changed or m
 --Claude Opus 5.5--
 Prompt: Don't write it for me, walk me through it.
 Answer: Switched to guiding one step at a time. Step 1: create src/tennistime/ (with __init__.py and data/) and tests/. The analyst explained why __init__.py is needed: it marks the folder as a package. Step 2: write pyproject.toml from descriptions of its four sections (build-system, project, packages.find, package-data).
+
+--Claude Opus 5.5--
+Prompt: Is pyproject.toml like environment.yml? What does pip install -e . mean? Should environment.yml be on GitHub?
+Answer: pyproject.toml describes the package for pip (anyone installing it); environment.yml builds the conda workspace for developing (adds pytest etc.). pip install -e . installs the package in the current folder as an editable link, so code changes take effect without reinstalling. environment.yml with "-e ." is portable and safe to commit; *.egg-info/ is already in .gitignore.
+
+--Claude Opus 5.5--
+Prompt: Help with pyproject.toml, without writing it for me.
+Answer: Gave the order of steps (folders, pyproject.toml, environment.yml, update the environment, test the import, commit) and a pyproject.toml skeleton with blanks and a guiding question for each. Explained the [build-system] lines (setuptools ≥ 61 builds the package and reads settings from pyproject.toml).
