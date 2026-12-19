@@ -21,3 +21,11 @@ Answer: Gave the order of steps (folders, pyproject.toml, environment.yml, updat
 --Claude Opus 5.5--
 Prompt: Explain the last two sections of pyproject.toml.
 Answer: [tool.setuptools.packages.find] where = tells setuptools which folder to search for packages (folders with __init__.py), here the outer folder of the src layout. [tool.setuptools.package-data] adds non-.py files to the installed package: the package name on the left, a path pattern with * on the right, so the JS data files ship with the install. The analyst fills in both blanks from the folder structure.
+
+--Claude Opus 5.5--
+Prompt: Help writing parse_js_array.
+Answer: Guided one blank at a time: start = text.index("["), end = text.rindex("]") + 1 (a slice excludes its end), return json.loads(text[start:end]). json is in the standard library, so no install. A docstring is kept by Python and shown by help(); # comments are only for code readers. The function worked.
+
+--Claude Opus 5.5--
+Prompt: Does everything go in __init__.py? How to import?
+Answer: For a small package, yes. If the code is split into files, __init__.py imports the public functions (from .clean import ...) so that tennistime.function works.
