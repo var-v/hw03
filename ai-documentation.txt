@@ -61,3 +61,7 @@ Answer: Rewrote __init__.py with intro-level code (for loops, ifs, small helpers
 --Claude Opus 5.5--
 Prompt: Live run gave HTTP Error 403: Forbidden.
 Answer: The site blocks Python's default User-Agent. _download now sends a browser User-Agent. Tests still pass. Next: rerun in a fresh console; a fake name should give the "No player named" error.
+
+--Claude Opus 5.5--
+Prompt: The graph should have a title.
+Answer: Added _find_full_name (reads "var fullname" from the player file), a "player" column in fetch_career, and a title in plot_age_gap: "<Name>'s Professional Matches, Age <min> to <max>". Matches the NYT title for Serena (Age 14 to 40). New test added; 9/9 pass; Ruff clean.

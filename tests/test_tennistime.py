@@ -5,6 +5,7 @@ from tennistime import (
     _build_table,
     _check_career_file,
     _find_birth_date,
+    _find_full_name,
     _make_slug,
     _parse_js_array,
     plot_age_gap,
@@ -42,6 +43,11 @@ def test_find_birth_date():
     assert _find_birth_date("var dob=19860603;") == pd.Timestamp("1986-06-03")
 
 
+def test_find_full_name():
+    assert _find_full_name("var fullname = 'Serena Williams';") == "Serena Williams"
+    assert _find_full_name("var fullname='Rafael Nadal';") == "Rafael Nadal"
+
+
 def test_table_female():
     rows = _parse_js_array(female)
     data = _build_table(rows, pd.Timestamp("1981-09-26"))
@@ -63,5 +69,7 @@ def test_no_career_file():
 
 def test_plot():
     data = _build_table(_parse_js_array(male), pd.Timestamp("1986-06-03"))
+    data["player"] = "Rafael Nadal"
     fig = plot_age_gap(data)
     assert len(fig.axes[0].collections) == 2
+    assert fig.axes[0].get_title() == "Rafael Nadal's Professional Matches, Age 15 to 15"

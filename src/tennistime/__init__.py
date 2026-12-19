@@ -38,7 +38,6 @@ def _download(url, player_name):
         raise
 
 
-
 def _to_date(text):
     """Turn '19810926' into a date."""
     return pd.to_datetime(text, format="%Y%m%d")
@@ -53,6 +52,12 @@ def _find_birth_date(player_text):
     """Find 'var dob = 19810926;' in a player file and return the date."""
     match = re.search(r"var dob\s*=\s*(\d{8})", player_text)
     return _to_date(match.group(1))
+
+
+def _find_full_name(player_text):
+    """Find "var fullname = 'Serena Williams';" in a player file."""
+    match = re.search(r"var fullname\s*=\s*'([^']*)'", player_text)
+    return match.group(1)
 
 
 def _opponent_age(match_date, value):
@@ -94,7 +99,9 @@ def fetch_career(player_name):
     _check_career_file(player_text, player_name)
     career_text = _download(URL + slug + "Career.js", player_name)
     birth_date = _find_birth_date(player_text)
-    return _build_table(_parse_js_array(career_text), birth_date)
+    data = _build_table(_parse_js_array(career_text), birth_date)
+    data["player"] = _find_full_name(player_text)
+    return data
 
 
 def plot_age_gap(player_data):
@@ -110,4 +117,8 @@ def plot_age_gap(player_data):
     ax.set_xlabel("Player's age")
     ax.set_ylabel("Age difference (player - opponent)")
     ax.legend()
+    name = player_data["player"][0]
+    youngest = int(player_data["player_age"].min())
+    oldest = int(player_data["player_age"].max())
+    ax.set_title(f"{name}'s Professional Matches, Age {youngest} to {oldest}")
     return fig
