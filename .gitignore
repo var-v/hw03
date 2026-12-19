@@ -1,0 +1,71 @@
+# --- Env Files ---
+.env*
+!.env.example
+.Renviron
+
+# --- Conda / Mamba ---
+.conda/
+envs/
+
+
+# --- Positron & Editor Junk ---
+.positron/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Quarto & R Markdown / knitr ---
+/.quarto/
+*_files/
+*_cache/
+*.knit.md
+*.utf8.md
+
+# --- Jupyter & nbconvert ---
+.ipynb_checkpoints/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# --- R ---
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+rsconnect/
+
+# >>> TEMP: ignore Quarto rendered outputs (remove when generating reports)
+**/quarto_docs/*.html
+**/quarto_docs/*.pdf
+**/quarto_docs/*_files/
+**/.quarto/
+# <<< TEMP
+
+# Unzipped data (rebuilt from data/data.zip)
+
+data/raw/
+
+# Mac junk
+
+.DS_Store
+__MACOSX/
+
+# --- Quarto website output ---
+/_site/
+
+**/*.quarto_ipynb
+
+# --- Generated outputs ---
+output/data/*.rds
+output/figures/*.png
+/index.html
+/about.html
+/README.html
