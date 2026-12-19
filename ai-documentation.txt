@@ -1,0 +1,7 @@
+AI documentation log formatted with Claude Opus 5.5
+
+12-18-2026
+
+--Claude Opus 5.5--
+Prompt: Set up the hw03 environment and connect it to GitHub.
+Answer: The ~/.zshrc line that activates proj_03-environment can be changed or made per-folder, with QUARTO_R set so Quarto uses the environment's R. The hw03 environment was empty, so packages had to be installed. git push was rejected because the GitHub repo already had commits; after some overcomplicated suggestions, fixed with git pull origin main --allow-unrelated-histories --no-rebase --no-edit, then git push.
