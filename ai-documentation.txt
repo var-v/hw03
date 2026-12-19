@@ -57,3 +57,7 @@ Answer: 8 pytest tests on the HW mockups, no internet: parsing, name rule, DOB f
 --Claude Opus 5.5--
 Prompt: Make it more simple.
 Answer: Rewrote __init__.py with intro-level code (for loops, ifs, small helpers _to_date and _years_between; _fetch_text renamed _download). Same numbers as before on the Serena and Nadal files; 8/8 tests pass; Ruff clean.
+
+--Claude Opus 5.5--
+Prompt: Live run gave HTTP Error 403: Forbidden.
+Answer: The site blocks Python's default User-Agent. _download now sends a browser User-Agent. Tests still pass. Next: rerun in a fresh console; a fake name should give the "No player named" error.

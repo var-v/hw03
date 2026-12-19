@@ -29,12 +29,14 @@ def _make_slug(player_name):
 
 def _download(url, player_name):
     """Download a file as text. Clear error if the player doesn't exist."""
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
-        return urllib.request.urlopen(url).read().decode("utf-8")
+        return urllib.request.urlopen(request).read().decode("utf-8")
     except HTTPError as error:
         if error.code == 404:
             raise ValueError(f"No player named '{player_name}' on Tennis Abstract.")
         raise
+
 
 
 def _to_date(text):
