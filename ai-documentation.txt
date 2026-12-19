@@ -85,3 +85,7 @@ Answer: No env update needed (no new dependencies; editable install picks up cod
 --Claude Opus 5.5--
 Prompt: Format the README; fix the About section.
 Answer: Fixed formatting only (blank lines, wrapping). About contradicted the Data section (it said the birth date was taken out of PlayerName.js, which has it); corrected it: the career file has opponents' birthdate or age but not the player's own, which is in PlayerName.js.
+
+--Claude Opus 5.5--
+Prompt: README: add dependencies, put sections in the usual order, fix formatting.
+Answer: Added a Dependencies section matching pyproject.toml (Python >= 3.10, pandas, matplotlib). Fixed a missing code fence in Install. Ordered sections: Dependencies, Install, Use, Functions, Data, Sources, AI Use, About; no wording changes.
