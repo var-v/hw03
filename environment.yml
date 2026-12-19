@@ -5,18 +5,6 @@ channels:
 dependencies:
   - python=3.10
   - jupyter
-  - make
-  - pandoc
-  - r-tidyverse
-  - r-gtable
-  - r-gt
-  - r-base
-  - nbconvert
-  - r-gridextra
-  - r-ggplot2
-  - r-rmarkdown
-  - r-knitr
-  - r-irkernel
   - pandas
   - pip
   - pip:
@@ -24,5 +12,3 @@ dependencies:
   - pytest
   - seaborn
   - matplotlib
-  - openpyxl
-  - quarto
