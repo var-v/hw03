@@ -82,11 +82,9 @@ hw03/
 
 ## About
  
-The tennisabstract website has been updated during the past few months! It was
-a challenge to figure out how to download the data: the PlayerNameCareer.js
-files have each opponent's birthdate or age, but not the player's own age or
-birthdate. The player's birthdate is in a separate file, PlayerName.js, so two
-datasets had to be put together.
+The tennisabstract website has been updated during the past few months! It was a challenge to figure out how to download the data: the PlayerNameCareer.js files have each opponent's birthdate or age, but not the player's own age or birthdate. The player's birthdate is in a separate file, PlayerName.js, so two datasets had to be put together. I am pretty surprised at how his website is set up.
+
+Originally, I had wanted to chain the functions or make it more user-friendly, so that you could just run tt.plot_age_gap("Serena Williams"), for example. I had thought about using classes and things like that to link the functions, but I like how this turned out much simpler.
  
  ## Sources
  
