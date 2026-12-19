@@ -33,3 +33,7 @@ Answer: For a small package, yes. If the code is split into files, __init__.py i
 --Claude Opus 5.5--
 Prompt: Ruff warning I001, "Import block is un-sorted".
 Answer: A style warning, not an error. Imports go standard library first, a blank line, then third-party, alphabetical within each group. Fix: Cmd+. → Organize imports, or Cmd+Shift+P → organize imports.
+
+--Claude Opus 5.5--
+Prompt: Write tests for _parse_js_array.
+Answer: Guided a pytest test per mockup: female 3 matches × 27 values, male 3 × 47 (checked by running json.loads). Fixed pasting errors (duplicate "var morematchmx =", extra "]", missing quotes, the "#" line, a row count not matching the entries). pytest is a terminal command. Both tests pass; the anyio warning isn't from this code.
