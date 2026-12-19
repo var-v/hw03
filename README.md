@@ -78,21 +78,8 @@ hw03/
 └── tests/
     └── test_tennistime.py  # tests on sample data (no internet needed)
 ```
- 
-## Sources
- 
-- Dominguez, L., & Ziegler, S. (2022, August 28). *Serena Williams Dominated
-  Her Generation, Then the Next One, Too*. The New York Times.
-  <https://www.nytimes.com/interactive/2022/08/28/sports/tennis/serena-age-opponents.html>
-- Tennis Abstract. Player career match data (`jsmatches/PlayerNameCareer.js`)
-  and player information (`jsmatches/PlayerName.js`). Retrieved December 2026.
-  <https://www.tennisabstract.com>
- 
-## AI Use
- 
-Claude Opus 5.5 was used for help with coding and project setup; please see
-attached log, "ai-documentation.txt."
- 
+
+
 ## About
  
 The tennisabstract website has been updated during the past few months! It was
@@ -101,3 +88,23 @@ files have each opponent's birthdate or age, but not the player's own age or
 birthdate. The player's birthdate is in a separate file, PlayerName.js, so two
 datasets had to be put together.
  
+ ## Sources
+ 
+- Dominguez, L., & Ziegler, S. (2022, August 28). *Serena Williams Dominated
+  Her Generation, Then the Next One, Too*. The New York Times.
+  <https://www.nytimes.com/interactive/2022/08/28/sports/tennis/serena-age-opponents.html>
+- Tennis Abstract. Player career match data (`jsmatches/PlayerNameCareer.js`)
+  and player information (`jsmatches/PlayerName.js`). Retrieved December 2026.
+  <https://www.tennisabstract.com>
+
+ ## AI Use
+ 
+Claude Opus 5.5 was used for help with coding and project setup; please see
+attached log, "ai-documentation.txt."
+ 
+ ## License
+ 
+The code is released under the MIT License (see `LICENSE`). The match data is
+downloaded from Tennis Abstract and is not covered by this license. The graph's
+design follows the New York Times graph cited in Sources; no New York Times
+content is included in this repository.
