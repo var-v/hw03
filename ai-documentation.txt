@@ -77,3 +77,11 @@ Answer: Added short NumPy-style docstrings (Parameters, Returns) to fetch_career
 --Claude Opus 5.5--
 Prompt: Fix the README; add an About section.
 Answer: Finished the intro sentence and replaced the leftover outline line in Data. Flagged one claim in About as unsupported: the dob was not removed (both player files have it); the player's birth date was never in the career file.
+
+--Claude Opus 5.5--
+Prompt: Env update, tests, import alias.
+Answer: No env update needed (no new dependencies; editable install picks up code changes); "-e ." in environment.yml is fine to publish. No new tests: the 9-test file covers __init__.py. "import tennistime as tt" is appropriate; README example updated.
+
+--Claude Opus 5.5--
+Prompt: Format the README; fix the About section.
+Answer: Fixed formatting only (blank lines, wrapping). About contradicted the Data section (it said the birth date was taken out of PlayerName.js, which has it); corrected it: the career file has opponents' birthdate or age but not the player's own, which is in PlayerName.js.
