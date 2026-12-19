@@ -53,3 +53,7 @@ Answer: Public: fetch_career(player_name), plot_age_gap(player_data). Private: _
 --Claude Opus 5.5--
 Prompt: Tests, intro level.
 Answer: 8 pytest tests on the HW mockups, no internet: parsing, name rule, DOB formats, ages, no-career error, plot. All pass.
+
+--Claude Opus 5.5--
+Prompt: Make it more simple.
+Answer: Rewrote __init__.py with intro-level code (for loops, ifs, small helpers _to_date and _years_between; _fetch_text renamed _download). Same numbers as before on the Serena and Nadal files; 8/8 tests pass; Ruff clean.
