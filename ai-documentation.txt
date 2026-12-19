@@ -89,3 +89,11 @@ Answer: Fixed formatting only (blank lines, wrapping). About contradicted the Da
 --Claude Opus 5.5--
 Prompt: README: add dependencies, put sections in the usual order, fix formatting.
 Answer: Added a Dependencies section matching pyproject.toml (Python >= 3.10, pandas, matplotlib). Fixed a missing code fence in Install. Ordered sections: Dependencies, Install, Use, Functions, Data, Sources, AI Use, About; no wording changes.
+
+--Claude Opus 5.5--
+Prompt: Why remove the package-data section?
+Answer: It shipped data/*.js files with the package; the data is now downloaded, so the folder is gone and the section would only mislead readers. Harmless either way. Reinstall with pip install -e . after editing pyproject.toml.
+
+--Claude Opus 5.5--
+Prompt: Add a file structure section to the README.
+Answer: Added "Project structure" (between Data and Sources): a tree of the repo files with a one-line note on each. Also put the optional "tennistime" conda environment lines into Install. Check the tree against git ls-files.

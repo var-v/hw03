@@ -16,6 +16,8 @@ pandas and matplotlib are installed automatically with the package.
 ## Install
  
 ```bash
+conda create -n tennistime python=3.10 -y
+conda activate tennistime
 pip install git+https://github.com/var-v/hw03.git
 ```
  
@@ -25,7 +27,7 @@ To check that it worked:
 python -c "import tennistime as tt; print(tt.fetch_career('serena williams').head())"
 ```
  
-This should print the first five of Serena Williams' matches.
+This should print the first five of Serena Williams's matches.
  
 ## Use
  
@@ -61,6 +63,21 @@ tt.plot_age_gap(serena)
   (`PlayerNameCareer.js`) for the matches, and the player file
   (`PlayerName.js`) for the player's birth date and full name.
 - Ages are computed as (match date − birth date) in days ÷ 365.25.
+ 
+## Project structure
+ 
+```
+hw03/
+├── README.md               # this file
+├── pyproject.toml          # package name, version and dependencies
+├── environment.yml         # conda environment for development
+├── ai-documentation.txt    # AI use log
+├── src/
+│   └── tennistime/
+│       └── __init__.py     # the package: fetch_career, plot_age_gap and helpers
+└── tests/
+    └── test_tennistime.py  # tests on sample data (no internet needed)
+```
  
 ## Sources
  
