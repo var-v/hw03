@@ -65,3 +65,15 @@ Answer: The site blocks Python's default User-Agent. _download now sends a brows
 --Claude Opus 5.5--
 Prompt: The graph should have a title.
 Answer: Added _find_full_name (reads "var fullname" from the player file), a "player" column in fetch_career, and a title in plot_age_gap: "<Name>'s Professional Matches, Age <min> to <max>". Matches the NYT title for Serena (Age 14 to 40). New test added; 9/9 pass; Ruff clean.
+
+--Claude Opus 5.5--
+Prompt: Make the graph look more like the NYT screenshot.
+Answer: Restyled plot_age_gap: bold title with centered legend, ages along the top every 2 years, y labels "+20 years" to "−20" with "Same age", "Older/Younger than opponent" text, light gridlines, no frame, light blue/purple dots (palette checked), "Source: Tennis Abstract". Styling split into _style_axes and _label_sides; plot_age_gap stays at 19 lines. Rendered for Serena and Nadal; 9/9 tests pass.
+
+--Claude Opus 5.5--
+Prompt: Documentation for the functions.
+Answer: Added short NumPy-style docstrings (Parameters, Returns) to fetch_career and plot_age_gap, readable with help(). README: function sections in the analyst's format.
+
+--Claude Opus 5.5--
+Prompt: Fix the README; add an About section.
+Answer: Finished the intro sentence and replaced the leftover outline line in Data. Flagged one claim in About as unsupported: the dob was not removed (both player files have it); the player's birth date was never in the career file.
